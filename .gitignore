@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/
+
+# Web photos used for testing. They belong to other people, so they are not in the repository.
+samples/unseen/*
+!samples/unseen/README.txt

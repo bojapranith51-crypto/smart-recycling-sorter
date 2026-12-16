@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Smart Recycling Sorter{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top"><a href="{{ url_for('home') }}">Smart Recycling Sorter</a></header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="about">
+    <h2>What this is for</h2>
+    <p>This is a student project that guesses the main material of one waste item.
+      It learned from {{ '{:,}'.format(settings.train_images) }} photos taken at a landfill site and got
+      {{ '%.0f' % (100 * settings.val_accuracy) }}% of {{ settings.val_images }} validation photos right, so it does make mistakes.
+      Photos taken at home look different and may do worse.</p>
+    <p>It always picks one of nine materials, even when the photo is not waste at all.
+      Follow your local council's rules, and never use it for batteries, chemicals, needles or medical waste.
+      Your photo is not saved.</p>
+  </footer>
+</body>
+</html>

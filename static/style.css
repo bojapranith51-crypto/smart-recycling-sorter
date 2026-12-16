@@ -1,0 +1,114 @@
+@font-face {
+  font-family: "Overpass";
+  src: url("fonts/overpass.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --ink: #14283a;
+  --soft: #4a5f70;
+  --page: #e6edf2;
+  --line: #a9bac7;
+  --action: #14506e;
+}
+
+/* one colour for each material, used on tags, the result sticker and the bars */
+.cardboard  { --tag: #95602c; }
+.food       { --tag: #66780f; }
+.glass      { --tag: #12807a; }
+.metal      { --tag: #5b6b7a; }
+.misc       { --tag: #2b2f36; }
+.paper      { --tag: #2a63b8; }
+.plastic    { --tag: #c93a3a; }
+.textile    { --tag: #8a3f8f; }
+.vegetation { --tag: #2f7a3a; }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Overpass", "Segoe UI", sans-serif;
+}
+
+.top, main, .about { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+.top { padding-top: 1.5rem; }
+.top a { color: inherit; font-weight: 700; text-decoration: none; }
+main { padding: 2.25rem 0 3rem; }
+
+h1 { margin: 0; font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+h2 { margin: 0 0 0.75rem; font-size: 1.0625rem; font-weight: 700; }
+.lead { max-width: 34rem; margin: 0.9rem 0 1.5rem; color: var(--soft); font-size: 1.1875rem; }
+.small { margin: 0.6rem 0 1.1rem; color: var(--soft); font-size: 0.9375rem; }
+
+.start { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 4rem; }
+
+.drop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 19rem;
+  border: 3px dashed var(--line);
+  border-radius: 1.25rem;
+  background: #fff;
+  text-align: center;
+  cursor: pointer;
+}
+.drop.over, .drop:hover { border-color: var(--action); }
+.drop:focus-within { outline: 3px solid var(--action); outline-offset: 3px; }
+.drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.drop img { max-width: 100%; height: 18.2rem; object-fit: contain; }
+.drop strong { font-size: 1.375rem; }
+
+button, .button {
+  display: inline-block;
+  padding: 0.85rem 1.6rem 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--action);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .button:hover { background: var(--ink); }
+:focus-visible { outline: 3px solid var(--action); outline-offset: 3px; }
+
+.error {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1.1rem 0.8rem;
+  border-left: 0.5rem solid #b3261e;
+  background: #fff;
+  font-weight: 600;
+}
+
+.bins ul { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.tag { padding: 0.5rem 0.9rem 0.4rem; border-radius: 0.3rem 1.2rem 1.2rem 0.3rem; background: var(--tag); color: #fff; font-weight: 600; }
+
+.result { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; align-items: start; }
+.photo { width: 100%; max-height: 34rem; object-fit: contain; background: #fff; }
+.sticker { padding: 1.75rem 1.75rem 1.35rem; border-radius: 0.5rem 3rem 3rem 0.5rem; background: var(--tag); color: #fff; }
+.sticker p { margin: 0.5rem 0 0; font-size: 1.25rem; font-weight: 600; }
+.tip { margin: 1.1rem 0 1.75rem; }
+
+.scores { margin: 0 0 1.75rem; padding: 0; list-style: none; }
+.scores li { display: grid; grid-template-columns: 11rem 1fr 3.75rem; gap: 0.75rem; align-items: center; padding: 0.2rem 0; }
+.track { height: 0.8rem; background: #fff; }
+.fill { display: block; height: 100%; background: var(--tag); }
+.value { text-align: right; font-variant-numeric: tabular-nums; }
+
+.about { padding: 1.5rem 0 3rem; border-top: 2px solid var(--line); color: var(--soft); font-size: 0.9375rem; }
+.about h2 { margin-bottom: 0.35rem; color: var(--ink); }
+.about p { max-width: 46rem; margin: 0 0 0.6rem; }
+
+@media (max-width: 48rem) {
+  .start, .result { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .bins ul { grid-template-columns: 1fr 1fr; }
+  .drop { height: 15rem; }
+  .drop img { height: 14.2rem; }
+  .scores li { grid-template-columns: 8.5rem 1fr 3.5rem; gap: 0.5rem; font-size: 0.9375rem; }
+}

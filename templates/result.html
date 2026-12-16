@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% set tag, tip = materials[result.label] %}
+{% block title %}{{ result.label }} | Smart Recycling Sorter{% endblock %}
+{% block content %}
+<section class="result">
+  <img class="photo" src="{{ photo }}" alt="The photo you sent">
+  <div>
+    <div class="sticker {{ tag }}">
+      {% if result.is_sure %}
+      <h1>{{ result.label }}</h1>
+      <p>{% if result.confidence > 0.999 %}More than 99.9%{% else %}{{ '%.1f' % (100 * result.confidence) }}%{% endif %} confidence</p>
+      {% else %}
+      <h1>Not sure</h1>
+      <p>Closest match is {{ result.label }}, with only {{ '%.1f' % (100 * result.confidence) }}% confidence</p>
+      {% endif %}
+    </div>
+    {% if result.is_sure %}
+    <p class="tip">{{ tip }}</p>
+    {% else %}
+    <p class="tip">Check this item yourself. A closer photo of one item on a plain background can help.</p>
+    {% endif %}
+    <h2>How the nine materials scored</h2>
+    <ol class="scores">
+      {% for row in result.ranking %}
+      <li>
+        <span>{{ row.label }}</span>
+        <span class="track"><span class="fill {{ materials[row.label][0] }}" style="width: {{ '%.2f' % (100 * row.probability) }}%"></span></span>
+        <span class="value">{{ '%.1f' % (100 * row.probability) }}%</span>
+      </li>
+      {% endfor %}
+    </ol>
+    <a class="button" href="{{ url_for('home') }}">Sort another photo</a>
+  </div>
+</section>
+{% endblock %}

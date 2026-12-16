@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="start">
+  <div>
+    <h1>Which material is it?</h1>
+    <p class="lead">Take a photo of one item. The sorter compares it with nine kinds of waste and tells you how sure it is.</p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form action="{{ url_for('sort_photo') }}" method="post" enctype="multipart/form-data">
+      <label class="drop" id="drop">
+        <img id="preview" alt="The photo you chose" hidden>
+        <span id="prompt"><strong>Choose a photo</strong><br>or drop it here</span>
+        <input type="file" name="photo" id="photo" accept="image/jpeg,image/png,image/webp">
+      </label>
+      <p class="small" id="chosen">JPG, PNG or WebP, up to {{ max_mb }} MB</p>
+      <button type="submit" id="go">Sort this photo</button>
+    </form>
+  </div>
+  <div class="bins">
+    <h2>The nine materials</h2>
+    <ul>
+      {% for name, (tag, tip) in materials.items() %}<li class="tag {{ tag }}">{{ name }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+<script src="{{ url_for('static', filename='preview.js') }}"></script>
+{% endblock %}

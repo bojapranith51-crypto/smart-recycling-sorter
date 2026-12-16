@@ -1,0 +1,212 @@
+{
+  "parity": [
+    {
+      "file": "Plastic_471.jpg",
+      "true_label": "Plastic",
+      "label": "Plastic",
+      "notebook": 0.9999999546859775,
+      "app": 0.999999954685548,
+      "largest_gap": 4.2943426592501055e-13
+    },
+    {
+      "file": "Textile Trash_41.jpg",
+      "true_label": "Textile Trash",
+      "label": "Textile Trash",
+      "notebook": 0.9971576110536128,
+      "app": 0.9971576326548258,
+      "largest_gap": 2.160121304051188e-08
+    },
+    {
+      "file": "Cardboard_177.jpg",
+      "true_label": "Cardboard",
+      "label": "Cardboard",
+      "notebook": 0.3315637094416942,
+      "app": 0.3315622491244073,
+      "largest_gap": 1.5326915602242863e-06
+    }
+  ],
+  "unseen": [
+    {
+      "file": "cardboard.jpg",
+      "confidence": 0.9999937117940468,
+      "is_sure": true,
+      "label": "Cardboard",
+      "ranking": [
+        {
+          "label": "Cardboard",
+          "probability": 0.9999937117940468
+        },
+        {
+          "label": "Paper",
+          "probability": 2.035905242645359e-06
+        },
+        {
+          "label": "Vegetation",
+          "probability": 1.9391329482503705e-06
+        },
+        {
+          "label": "Miscellaneous Trash",
+          "probability": 1.6440399178155705e-06
+        },
+        {
+          "label": "Textile Trash",
+          "probability": 5.354506940032731e-07
+        },
+        {
+          "label": "Plastic",
+          "probability": 5.8351330867295785e-08
+        },
+        {
+          "label": "Glass",
+          "probability": 5.4631567869731994e-08
+        },
+        {
+          "label": "Food Organics",
+          "probability": 1.600910617536576e-08
+        },
+        {
+          "label": "Metal",
+          "probability": 4.6851455245161365e-09
+        }
+      ]
+    },
+    {
+      "file": "plastic.jpeg",
+      "confidence": 0.670016279616461,
+      "is_sure": true,
+      "label": "Plastic",
+      "ranking": [
+        {
+          "label": "Plastic",
+          "probability": 0.670016279616461
+        },
+        {
+          "label": "Paper",
+          "probability": 0.25087002373839545
+        },
+        {
+          "label": "Miscellaneous Trash",
+          "probability": 0.027512999608571544
+        },
+        {
+          "label": "Cardboard",
+          "probability": 0.026386943217862145
+        },
+        {
+          "label": "Food Organics",
+          "probability": 0.02110489909159869
+        },
+        {
+          "label": "Textile Trash",
+          "probability": 0.002490495061526376
+        },
+        {
+          "label": "Vegetation",
+          "probability": 0.0008423588923570397
+        },
+        {
+          "label": "Metal",
+          "probability": 0.0007564247736236765
+        },
+        {
+          "label": "Glass",
+          "probability": 1.9575999604042967e-05
+        }
+      ]
+    },
+    {
+      "file": "textile.jpg",
+      "confidence": 0.9826602052517417,
+      "is_sure": true,
+      "label": "Miscellaneous Trash",
+      "ranking": [
+        {
+          "label": "Miscellaneous Trash",
+          "probability": 0.9826602052517417
+        },
+        {
+          "label": "Textile Trash",
+          "probability": 0.015541963605443066
+        },
+        {
+          "label": "Paper",
+          "probability": 0.001302919382068295
+        },
+        {
+          "label": "Vegetation",
+          "probability": 0.00026408966203161953
+        },
+        {
+          "label": "Plastic",
+          "probability": 0.00021730141593746157
+        },
+        {
+          "label": "Metal",
+          "probability": 5.300166173321072e-06
+        },
+        {
+          "label": "Cardboard",
+          "probability": 4.703330689465257e-06
+        },
+        {
+          "label": "Food Organics",
+          "probability": 3.34447090137301e-06
+        },
+        {
+          "label": "Glass",
+          "probability": 1.7271501363737825e-07
+        }
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "input": "No file chosen",
+      "status": 400,
+      "message": "No photo was chosen. Choose one first."
+    },
+    {
+      "input": "A text file",
+      "status": 400,
+      "message": "That file could not be read as a photo. Use a JPG, PNG or WebP file."
+    },
+    {
+      "input": "A text file renamed to .jpg",
+      "status": 400,
+      "message": "That file could not be read as a photo. Use a JPG, PNG or WebP file."
+    },
+    {
+      "input": "An empty .jpg file",
+      "status": 400,
+      "message": "That file is empty. Choose a different photo."
+    },
+    {
+      "input": "Half of a real photo",
+      "status": 400,
+      "message": "That file could not be read as a photo. Use a JPG, PNG or WebP file."
+    },
+    {
+      "input": "A photo of 20 x 20 pixels",
+      "status": 400,
+      "message": "That photo is only 20 x 20 pixels. Each side needs at least 48."
+    },
+    {
+      "input": "A file over 12 MB",
+      "status": 413,
+      "message": "That file is too large. The limit is 12 MB."
+    }
+  ],
+  "speed": {
+    "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics",
+    "system": "Windows 11",
+    "runs": 30,
+    "model_only": {
+      "median_ms": 12.877150002168491,
+      "slowest_ms": 14.386599999852479
+    },
+    "whole_request": {
+      "median_ms": 24.260500002128538,
+      "slowest_ms": 25.253600004361942
+    }
+  }
+}

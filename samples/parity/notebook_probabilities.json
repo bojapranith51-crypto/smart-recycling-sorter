@@ -1,0 +1,47 @@
+[
+  {
+    "file": "Plastic_471.jpg",
+    "true_label": "Plastic",
+    "probabilities": {
+      "Cardboard": 4.955543566273729e-11,
+      "Food Organics": 2.593101664624036e-11,
+      "Glass": 1.6899837359463608e-09,
+      "Metal": 4.351331011198372e-09,
+      "Miscellaneous Trash": 3.4010755014762174e-08,
+      "Paper": 1.6332939278603187e-10,
+      "Plastic": 0.9999999546859775,
+      "Textile Trash": 4.999990140248595e-09,
+      "Vegetation": 2.314687030120718e-11
+    }
+  },
+  {
+    "file": "Textile Trash_41.jpg",
+    "true_label": "Textile Trash",
+    "probabilities": {
+      "Cardboard": 3.1982505107445057e-06,
+      "Food Organics": 1.129796468933104e-06,
+      "Glass": 5.567683354552012e-08,
+      "Metal": 1.559492291302697e-07,
+      "Miscellaneous Trash": 0.0027414243884395853,
+      "Paper": 7.661806963927582e-05,
+      "Plastic": 1.2401395467261737e-05,
+      "Textile Trash": 0.9971576110536128,
+      "Vegetation": 7.405419798639301e-06
+    }
+  },
+  {
+    "file": "Cardboard_177.jpg",
+    "true_label": "Cardboard",
+    "probabilities": {
+      "Cardboard": 0.3315637094416942,
+      "Food Organics": 0.002442316661404164,
+      "Glass": 0.0008299090238427767,
+      "Metal": 0.10153442492308494,
+      "Miscellaneous Trash": 0.050942668873787865,
+      "Paper": 0.3131781295238658,
+      "Plastic": 0.193830500348989,
+      "Textile Trash": 0.005082989816467204,
+      "Vegetation": 0.0005953513868639303
+    }
+  }
+]
