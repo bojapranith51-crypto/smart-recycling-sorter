@@ -2,6 +2,8 @@
 
 A small web app that looks at a photo of one waste item and predicts its material: cardboard, food organics, glass, metal, miscellaneous trash, paper, plastic, textile trash or vegetation. It shows the confidence for all nine.
 
+**Live app:** https://smart-recycling-sorter.onrender.com (free hosting, so the first visit can be slow)
+
 The model is a ResNet-18 pretrained on ImageNet, with its last block fine-tuned on the [RealWaste](https://doi.org/10.24432/C5SS4G) dataset. It was made by Boja Pranith (student ID A00095177) for a Deep Learning Applications module.
 
 ## Run it
